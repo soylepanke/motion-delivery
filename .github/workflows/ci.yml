@@ -21,7 +21,9 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - run: brew install ffmpeg webp
+      - run: |
+          brew install ffmpeg-full webp
+          echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
       - run: ffmpeg -version | head -1
       - name: Run the tests with the bash 3.2 that ships with macOS
         run: /bin/bash test/run.sh

@@ -71,6 +71,17 @@ else
   echo "  - skipped (no img2webp and no libwebp_anim)"
 fi
 
+echo "md-sheet"
+# A black clip makes the white label the only non-black pixels in each tile.
+ffmpeg -v error -y -f lavfi -i "color=black:s=160x90:r=4:d=3" "$T/src/black clip.mp4"
+md-sheet "$T/src/black clip.mp4" --out "$T/sheet/review.png"
+check "contact sheet is a single 4 by 3 grid" '[ "$(v "$T/sheet/review.png" width)x$(v "$T/sheet/review.png" height)" = 1280x540 ]'
+sheet_label() {
+  ffmpeg -v error -i "$T/sheet/review.png" -vf "crop=160:32:$1:$2,format=gray" -f rawvideo - |
+    od -An -v -tu1 | awk '{for (i=1; i<=NF; i++) if ($i > 180) white++} END {exit !white}'
+}
+check "first and last cells have timestamp text" 'sheet_label 0 148 && sheet_label 960 508'
+
 echo "md-vid2seq"
 md-vid2seq "$T/src/plain.mp4" --format jpg --fps 10 --from 1 --to 2 --out "$T/seq" 2>/dev/null
 check "1 s at 10 fps gives 10 frames" '[ "$(ls "$T/seq" | wc -l | tr -d " ")" = 10 ]'

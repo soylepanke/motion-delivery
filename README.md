@@ -28,6 +28,7 @@ Every script has `--help`. They are plain Bash (they run with the bash 3.2 that 
 | --- | --- | --- |
 | [`md-hero`](bin/md-hero) | any video | MP4 (H.264, no audio, faststart) + WebM (VP9, or AV1 with `--av1`) + poster JPG |
 | [`md-alpha`](bin/md-alpha) | ProRes 4444, PNG sequence… | WebM VP9 with alpha + HEVC with alpha (macOS) + HTML snippet |
+| [`md-sheet`](bin/md-sheet) | any video | timestamped 4 × 3 PNG contact sheet for review (requires `drawtext`, see `md-sheet --help`) |
 | [`md-gif`](bin/md-gif) | any video | GIF with its own palette (`palettegen` / `paletteuse`), transparency kept |
 | [`md-webp`](bin/md-webp) | any video | animated WebP, lossy or lossless |
 | [`md-seq2vid`](bin/md-seq2vid) | `frame_%04d.png` or `"frames/*.png"` | H.264 MP4, or ProRes 4444 when the PNGs have alpha |
